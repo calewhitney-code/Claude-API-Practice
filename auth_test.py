@@ -3,12 +3,9 @@ import requests
 
 url = "https://httpbin.org/bearer"
 
-# First, try with no token
-response = requests.get(url)
-print("No token:", response.status_code)
+token = os.environ["API_TOKEN"]
+headers = {"Authorization": f"Bearer {token}"}
 
-# Now try with a token
-headers = {"Authorization": "Bearer my-test-token"}
 response = requests.get(url, headers=headers)
-print("With token:", response.status_code)
+print("Status:", response.status_code)
 print(response.json())
